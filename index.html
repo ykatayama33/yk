@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basketball Card Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <span class="logo-ball">&#9922;</span>
+        <span class="logo-text">Basketball Card Creator</span>
+      </div>
+      <p class="header-sub">Design your custom trading card and download it as a PNG</p>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- ─── LEFT: Editor Panel ─── -->
+    <section class="editor-panel">
+
+      <!-- Player Info -->
+      <div class="form-card">
+        <h2 class="form-card-title">Player Info</h2>
+
+        <div class="field-row">
+          <div class="field-group full">
+            <label for="inp-name">Player Name</label>
+            <input id="inp-name" type="text" placeholder="e.g. LEBRON JAMES" maxlength="24" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group half">
+            <label for="inp-number">Jersey #</label>
+            <input id="inp-number" type="text" placeholder="23" maxlength="2" autocomplete="off">
+          </div>
+          <div class="field-group half">
+            <label for="inp-position">Position</label>
+            <select id="inp-position">
+              <option value="PG">PG — Point Guard</option>
+              <option value="SG">SG — Shooting Guard</option>
+              <option value="SF" selected>SF — Small Forward</option>
+              <option value="PF">PF — Power Forward</option>
+              <option value="C">C — Center</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group full">
+            <label for="inp-team">Team Name</label>
+            <input id="inp-team" type="text" placeholder="e.g. LOS ANGELES" maxlength="20" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group full">
+            <label for="inp-season">Season</label>
+            <input id="inp-season" type="text" placeholder="e.g. 2024-25" maxlength="10" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Upload -->
+      <div class="form-card">
+        <h2 class="form-card-title">Player Photo</h2>
+        <div class="photo-drop-zone" id="photo-drop-zone">
+          <input type="file" id="photo-input" accept="image/*" hidden>
+          <div class="drop-zone-content" id="drop-zone-content">
+            <div class="drop-icon">&#128247;</div>
+            <p>Drag &amp; drop a photo here</p>
+            <p class="drop-sub">or</p>
+            <button class="btn-outline" id="btn-browse">Browse File</button>
+          </div>
+          <div class="drop-zone-preview" id="drop-zone-preview" style="display:none;">
+            <img id="photo-preview-thumb" src="" alt="Preview">
+            <button class="btn-remove-photo" id="btn-remove-photo" title="Remove photo">&#10005;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="form-card">
+        <h2 class="form-card-title">Season Stats</h2>
+        <div class="stats-grid">
+          <div class="field-group">
+            <label for="stat-ppg">PPG</label>
+            <input id="stat-ppg" type="number" data-stat="ppg" placeholder="0.0" min="0" max="99.9" step="0.1">
+          </div>
+          <div class="field-group">
+            <label for="stat-apg">APG</label>
+            <input id="stat-apg" type="number" data-stat="apg" placeholder="0.0" min="0" max="30" step="0.1">
+          </div>
+          <div class="field-group">
+            <label for="stat-rpg">RPG</label>
+            <input id="stat-rpg" type="number" data-stat="rpg" placeholder="0.0" min="0" max="30" step="0.1">
+          </div>
+          <div class="field-group">
+            <label for="stat-spg">SPG</label>
+            <input id="stat-spg" type="number" data-stat="spg" placeholder="0.0" min="0" max="10" step="0.1">
+          </div>
+          <div class="field-group">
+            <label for="stat-bpg">BPG</label>
+            <input id="stat-bpg" type="number" data-stat="bpg" placeholder="0.0" min="0" max="10" step="0.1">
+          </div>
+          <div class="field-group">
+            <label for="stat-fgp">FG%</label>
+            <input id="stat-fgp" type="number" data-stat="fgp" placeholder="0.0" min="0" max="100" step="0.1">
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Theme -->
+      <div class="form-card">
+        <h2 class="form-card-title">Card Theme</h2>
+
+        <div class="preset-label">Quick Presets</div>
+        <div class="color-presets" id="color-presets">
+          <button class="preset-swatch active" data-primary="#1D428A" data-secondary="#FFC72C" data-accent="#FFFFFF" title="Gold Rush" style="background: linear-gradient(135deg, #1D428A 50%, #FFC72C 50%)"></button>
+          <button class="preset-swatch" data-primary="#CE1141" data-secondary="#000000" data-accent="#FFFFFF" title="Hardwood" style="background: linear-gradient(135deg, #CE1141 50%, #000000 50%)"></button>
+          <button class="preset-swatch" data-primary="#00471B" data-secondary="#EEE1C6" data-accent="#FFFFFF" title="Emerald" style="background: linear-gradient(135deg, #00471B 50%, #EEE1C6 50%)"></button>
+          <button class="preset-swatch" data-primary="#552583" data-secondary="#FDB927" data-accent="#FFFFFF" title="Purple Reign" style="background: linear-gradient(135deg, #552583 50%, #FDB927 50%)"></button>
+          <button class="preset-swatch" data-primary="#007AC1" data-secondary="#FFFFFF" data-accent="#FFFFFF" title="Ice" style="background: linear-gradient(135deg, #007AC1 50%, #FFFFFF 50%)"></button>
+          <button class="preset-swatch" data-primary="#E03A3E" data-secondary="#F5A200" data-accent="#FFFFFF" title="Flame" style="background: linear-gradient(135deg, #E03A3E 50%, #F5A200 50%)"></button>
+          <button class="preset-swatch" data-primary="#061922" data-secondary="#00788A" data-accent="#FFFFFF" title="Midnight" style="background: linear-gradient(135deg, #061922 50%, #00788A 50%)"></button>
+          <button class="preset-swatch" data-primary="#1F1F1F" data-secondary="#C0C0C0" data-accent="#FFFFFF" title="Chrome" style="background: linear-gradient(135deg, #1F1F1F 50%, #C0C0C0 50%)"></button>
+        </div>
+
+        <div class="color-pickers-row">
+          <div class="color-picker-group">
+            <label for="color-primary">Primary</label>
+            <input type="color" id="color-primary" value="#1D428A">
+          </div>
+          <div class="color-picker-group">
+            <label for="color-secondary">Secondary</label>
+            <input type="color" id="color-secondary" value="#FFC72C">
+          </div>
+          <div class="color-picker-group">
+            <label for="color-accent">Text</label>
+            <input type="color" id="color-accent" value="#FFFFFF">
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-download" id="btn-download">
+        <span class="btn-download-icon">&#8681;</span>
+        Download Card (PNG)
+      </button>
+
+    </section>
+
+    <!-- ─── RIGHT: Card Preview ─── -->
+    <section class="preview-panel">
+      <div class="preview-label">Live Preview</div>
+
+      <div class="card-wrapper">
+        <div id="card-preview">
+
+          <!-- Background layers -->
+          <div class="card-bg"></div>
+          <div class="card-stripe"></div>
+          <div class="card-stripe-2"></div>
+
+          <!-- Header -->
+          <div class="card-header">
+            <span class="card-team-name" id="card-team-name">TEAM</span>
+            <span class="card-position-badge" id="card-position-badge">SF</span>
+          </div>
+
+          <!-- Jersey number watermark -->
+          <div class="card-number-watermark" id="card-number-watermark">#00</div>
+
+          <!-- Player photo -->
+          <div class="card-photo-frame">
+            <img id="card-player-photo" src="" alt="Player Photo">
+          </div>
+
+          <!-- Player name -->
+          <div class="card-player-name" id="card-player-name">PLAYER NAME</div>
+
+          <!-- Stats bar -->
+          <div class="card-stats-bar">
+            <div class="stat-block">
+              <span class="stat-value" data-stat="ppg">—</span>
+              <span class="stat-label">PPG</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-value" data-stat="apg">—</span>
+              <span class="stat-label">APG</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-value" data-stat="rpg">—</span>
+              <span class="stat-label">RPG</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-value" data-stat="spg">—</span>
+              <span class="stat-label">SPG</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-value" data-stat="bpg">—</span>
+              <span class="stat-label">BPG</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-value" data-stat="fgp">—</span>
+              <span class="stat-label">FG%</span>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="card-footer">
+            <span class="card-season" id="card-season">SERIES 2025</span>
+            <div class="card-holo-dot"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="preview-hint">The card updates live as you type.</p>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
